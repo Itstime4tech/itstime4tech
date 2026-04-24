@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard - Itstime4Tech</title><link rel="stylesheet" href="/style.css"></head><body data-page="dashboard">
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="/index.html"><img data-logo src="/assets/itstime4techlogo.png" alt="Itstime4Tech logo"><span>its<span class="gradient">time4tech</span></span></a>
+    <nav class="nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/courses.html">Courses</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/login.html" data-auth="logged-out">Login</a>
+      <a href="/dashboard.html" data-auth="logged-in" class="hidden">Dashboard</a>
+      <a href="/admin.html" data-auth="admin" class="hidden">Admin</a>
+      <button type="button" data-logout data-auth="logged-in" class="hidden">Logout</button>
+    </nav>
+  </div>
+</header>
+<main class="container section">
+    <section class="dashboard-top-hero">
+      <div class="badge">USER DASHBOARD</div>
+      <h1>Welcome to your <span class="gradient">premium dashboard</span></h1>
+      <p>Track your purchases, monitor serial requests, review payment progress, and manage your account from a cleaner and more polished dashboard experience.</p>
+    </section><div class="panel serial-entry-panel top-space"><div class="row" style="justify-content:space-between;align-items:center"><div><div class="badge">SERIAL REGISTER</div><h2 style="margin:10px 0 8px">Need to submit your serial number?</h2><p class="small" style="margin:0">Click below and serial number type karo.</p></div><a class="btn" href="/serial-register.html">Open Serial Register</a></div></div><div id="dashboardWrap" class="grid two"></div><div id="serialStatusWrap" class="table-card top-space"></div></main>
+<footer class="footer container">© 2026 <span data-brand>Itstime4Tech</span> · user dashboard</footer>
+<script src="/app.js"></script></body></html>

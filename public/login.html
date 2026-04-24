@@ -1,0 +1,124 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login - Itstime4Tech</title><link rel="stylesheet" href="/style.css"></head><body data-page="login">
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="/index.html"><img data-logo src="/assets/itstime4techlogo.png" alt="Itstime4Tech logo"><span>its<span class="gradient">time4tech</span></span></a>
+    <nav class="nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/courses.html">Courses</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/login.html" data-auth="logged-out">Login</a>
+      <a href="/dashboard.html" data-auth="logged-in" class="hidden">Dashboard</a>
+      <a href="/admin.html" data-auth="admin" class="hidden">Admin</a>
+      <button type="button" data-logout data-auth="logged-in" class="hidden">Logout</button>
+    </nav>
+  </div>
+</header>
+<main class="container section">
+  <div class="two-col auth-layout-v3">
+    <div class="hero-card auth-hero-card auth-hero-v3">
+      <div>
+        <div class="badge">SECURE ACCESS GATEWAY</div>
+        <h1>Join the <span class="gradient">Itstime4Tech</span> system.</h1>
+        <p>Create an account, verify your details, protect recovery with a secure question, and unlock a cleaner premium dashboard experience.</p>
+        <div class="hero-actions">
+          <button class="btn" type="button" id="heroGoLogin">Login</button>
+          <button class="btn-ghost" type="button" id="heroGoRegister">Create Account</button>
+        </div>
+      </div>
+      <div class="auth-side-stack">
+        <div class="auth-brand-panel">
+          <div class="panel-glow"></div>
+          <img class="hero-logo" data-logo src="/assets/itstime4techlogo.png" alt="logo">
+          <strong>Premium Access Zone</strong>
+          <span>Identity · Verification · Recovery</span>
+        </div>
+        <div class="auth-points">
+          <div class="auth-point"><strong>Verified Entry</strong><span>Email validation keeps registration stronger.</span></div>
+          <div class="auth-point"><strong>Secure Recovery</strong><span>Reset access with your saved security question.</span></div>
+          <div class="auth-point"><strong>Faster Experience</strong><span>Cleaner forms, better spacing, and a fuller side layout.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-box">
+      <form id="loginForm">
+        <h2>Login</h2>
+        <label>Username</label><input id="loginUser" required>
+        <label>Password</label><input id="loginPass" type="password" required>
+        <div class="mt row">
+          <button class="btn" type="submit">Login</button>
+          <button class="btn-ghost" type="button" id="showRegister">Create Account</button>
+          <a class="btn-ghost" href="/forgot.html" id="showForgot">Forgot Password?</a>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <h2>Register</h2>
+        <div class="notice">Your email must be verified with an OTP before the account is created.</div>
+        <label>Name</label><input id="regName" required>
+        <label>Mobile</label>
+        <div class="field-validate-row">
+          <input id="regMobile" placeholder="+91XXXXXXXXXX" required>
+          <button class="btn-ghost validate-btn" type="button" id="validateMobile">Validate</button>
+        </div>
+        <div class="field-status" id="mobileStatus"></div>
+        <label>Email</label>
+        <div class="field-validate-row">
+          <input id="regEmail" type="email" required>
+          <button class="btn-ghost validate-btn" type="button" id="validateEmail">Validate</button>
+        </div>
+        <div class="field-status" id="emailStatus"></div>
+        <label>Gender</label><select id="regGender"><option>Male</option><option>Female</option><option>Other</option></select>
+        <label>Username</label>
+        <div class="field-validate-row">
+          <input id="regUser" required>
+          <button class="btn-ghost validate-btn" type="button" id="validateUsername">Validate</button>
+        </div>
+        <div class="field-status" id="usernameStatus"></div>
+        <label>Password</label><input id="regPass" type="password" minlength="6" required>
+        <label>Security Question</label>
+        <select id="regQuestion" required>
+          <option value="">Choose a question</option>
+          <option>What is your favorite teacher's name?</option>
+          <option>What was the name of your first school?</option>
+          <option>What is your favorite book?</option>
+          <option>What is the nickname your family uses for you?</option>
+          <option>What city were you born in?</option>
+        </select>
+        <label>Security Answer</label><input id="regAnswer" required>
+        <div class="mt row"><button class="btn" type="submit">Send Email OTP</button><button class="btn-ghost" type="button" id="showLogin">Back</button></div>
+      </form>
+
+      <form id="otpVerifyForm" class="hidden">
+        <h2>Verify OTP</h2>
+        <div class="notice" id="otpInfo">A verification code will be sent to your email address.</div>
+        <div class="notice warning-notice hidden" id="otpDevInfo"></div>
+        <label>Email OTP</label><input id="emailOtp" inputmode="numeric" maxlength="6" placeholder="Enter email OTP" required>
+        <div class="mt row">
+          <button class="btn" type="submit">Verify & Create Account</button>
+          <button class="btn-ghost" type="button" id="resendOtp">Resend OTP</button>
+          <button class="btn-ghost" type="button" id="backToRegister">Back</button>
+        </div>
+      </form>
+
+      <div class="notice" id="authMessage">Secure login, registration, and password recovery are available here.</div>
+    </div>
+  </div>
+
+  <section class="login-soft-strip container">
+    <div class="soft-strip-grid">
+      <div class="soft-strip-card">
+        <strong>Secure Access</strong>
+        <span>Login, registration, and OTP verification are presented in a cleaner premium style.</span>
+      </div>
+      <div class="soft-strip-card">
+        <strong>Better Visual Balance</strong>
+        <span>The page keeps your original logo and structure while looking more polished.</span>
+      </div>
+      <div class="soft-strip-card">
+        <strong>Smoother First Impression</strong>
+        <span>A softer premium finish without breaking your existing login flow.</span>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script></body></html>

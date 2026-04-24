@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forgot Password - Itstime4Tech</title><link rel="stylesheet" href="/style.css"></head><body data-page="forgot">
+<header class="header"><div class="container nav"><a class="brand" href="/index.html"><img data-logo src="/assets/itstime4techlogo.png" alt="Itstime4Tech logo"><span>its<span class="gradient">time4tech</span></span></a><nav class="nav-links"><a href="/index.html">Home</a><a href="/courses.html">Courses</a><a href="/contact.html">Contact</a><a href="/login.html">Login</a></nav></div></header>
+<main class="container section">
+  <div class="two-col auth-layout-v3">
+    <div class="hero-card auth-hero-card auth-hero-v3">
+      <div>
+        <div class="badge">PASSWORD RESET</div>
+        <h1>Reset password with <span class="gradient">email OTP</span></h1>
+        <p>Username ya email me se koi ek daalo. OTP email par aayega. OTP verify karke new password banao. Reset hone ke baad success email bhi aayega.</p>
+      </div>
+    </div>
+    <div class="auth-box">
+      <form id="forgotPasswordForm">
+        <h2>Forgot Password</h2>
+        <label>Username or Email</label>
+        <input id="fpIdentifier" placeholder="Enter username or email" required>
+        <div class="mt"><button class="btn" type="submit">Send OTP</button></div>
+      </form>
+      <form id="resetPasswordForm" class="hidden">
+        <h2>Verify OTP</h2>
+        <label>OTP</label>
+        <input id="fpOtp" placeholder="Enter OTP" required>
+        <label>New Password</label>
+        <input id="fpNewPassword" type="password" placeholder="Enter new password" required>
+        <div class="row mt">
+          <button class="btn" type="submit">Reset Password</button>
+          <button class="btn-ghost" type="button" id="fpResendOtp">Resend OTP</button>
+        </div>
+      </form>
+      <div class="notice" id="forgotMsg">Password reset OTP aapke email par aayega.</div>
+    </div>
+  </div>
+</main>
+<footer class="footer container">© 2026 <span data-brand>Itstime4Tech</span> · forgot password</footer>
+<script src="/app.js"></script></body></html>

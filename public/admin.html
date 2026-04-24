@@ -1,0 +1,247 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Panel - Itstime4Tech</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="admin">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <header class="header admin-header-glass">
+    <div class="container nav">
+      <a class="brand" href="/index.html">
+        <img data-logo src="/assets/itstime4techlogo.png" alt="Itstime4Tech logo">
+        <span>its<span class="gradient">time4tech</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/courses.html">Courses</a>
+        <a href="/dashboard.html">Dashboard</a>
+        <button type="button" data-logout>Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section admin-ultra-shell">
+    <aside class="premium-panel admin-sidebar">
+      <div class="admin-sidebar-top">
+        <div class="badge">CONTROL CENTER</div>
+        <h2>Admin Workspace</h2>
+        <p class="small">A premium command panel for product publishing, payments, and serial operations.</p>
+      </div>
+
+      <nav class="admin-side-nav">
+        <a href="#overview" class="admin-side-link active">Overview</a>
+        <a href="#analytics" class="admin-side-link">Analytics</a>
+        <a href="#product-studio" class="admin-side-link">Product Studio</a>
+        <a href="#users" class="admin-side-link">Users</a>
+        <a href="#payments" class="admin-side-link">Payments</a>
+        <a href="#serials" class="admin-side-link">Serial Requests</a>
+      </nav>
+
+      <div class="admin-side-mini-card">
+        <div class="mini-label">Workspace Mode</div>
+        <strong>Premium Compatible</strong>
+        <span class="small">Advanced look with full compatibility for the existing admin system.</span>
+      </div>
+    </aside>
+
+    <section class="admin-main-content">
+      <section id="adminLoginBox" class="premium-panel admin-login-panel">
+        <div class="panel-topline">
+          <div>
+            <div class="badge">ADMIN ACCESS</div>
+            <h2>Admin Login</h2>
+            <p class="small">Enter your admin username and password to open the control dashboard.</p>
+          </div>
+        </div>
+
+        <form id="adminLoginForm" class="admin-login-form">
+          <div>
+            <label>Username</label>
+            <input id="adminUser" required>
+          </div>
+          <div>
+            <label>Password</label>
+            <input id="adminPass" type="password" required>
+          </div>
+          <div class="row mt">
+            <button class="btn" type="submit">Login to Admin Panel</button>
+          </div>
+          <div class="notice mt" id="adminMsg">Secure admin access is required.</div>
+        </form>
+      </section>
+
+      <div id="adminDash" class="hidden">
+        <section id="overview" class="admin-hero-panel premium-panel fade-in">
+          <div class="admin-hero-copy">
+            <div class="badge">ADMIN DASHBOARD</div>
+            <h1>Run your platform with a <span class="gradient">next-level control system</span></h1>
+            <p>Manage products, review payments, monitor user access, and process serial requests through one clean premium workspace.</p>
+          </div>
+          <div class="admin-hero-glow"></div>
+        </section>
+
+        <section class="admin-stats-wrap">
+          <div id="adminStats" class="admin-stats-grid"></div>
+        </section>
+
+        <section id="analytics" class="admin-analytics-grid">
+          <div class="premium-panel chart-panel fade-in">
+            <div class="panel-topline">
+              <div>
+                <div class="badge">ANALYTICS</div>
+                <h2>Catalog Mix</h2>
+                <p class="small">Visual overview of courses, tools, and bundles.</p>
+              </div>
+            </div>
+            <canvas id="adminTypeChart" height="170"></canvas>
+          </div>
+
+          <div class="premium-panel chart-panel fade-in">
+            <div class="panel-topline">
+              <div>
+                <div class="badge">ANALYTICS</div>
+                <h2>Operations Snapshot</h2>
+                <p class="small">Quick view of payments and serial activity.</p>
+              </div>
+            </div>
+            <canvas id="adminOpsChart" height="170"></canvas>
+          </div>
+        </section>
+
+        <section id="product-studio" class="admin-grid-layout">
+          <div class="premium-panel admin-form-panel fade-in">
+            <div class="panel-topline">
+              <div>
+                <div class="badge">PRODUCT STUDIO</div>
+                <h2>Create or update products</h2>
+                <p class="small">Publish courses, tools, and bundles with a refined workflow.</p>
+              </div>
+            </div>
+
+            <form id="productForm" class="admin-form-grid">
+              <input type="hidden" id="productId" name="id">
+              <div class="field-span-1">
+                <label>Type</label>
+                <select id="productType" name="type">
+                  <option value="course">Course</option>
+                  <option value="tools">Tools</option>
+                  <option value="bundle">Bundle</option>
+                </select>
+              </div>
+              <div class="field-span-2">
+                <label>Title</label>
+                <input id="productTitle" name="title" required>
+              </div>
+              <div class="field-span-3">
+                <label>Description</label>
+                <textarea id="productDescription" name="description" rows="5"></textarea>
+              </div>
+              <div class="field-span-1">
+                <label>Price</label>
+                <input id="productPrice" name="price" type="number" min="0" step="1" required>
+              </div>
+              <div class="field-span-2">
+                <label>Course / Tool / Bundle Link</label>
+                <input id="productLink" name="content_link" placeholder="https://...">
+              </div>
+              <div class="field-span-2">
+                <label>Thumbnail URL</label>
+                <input id="productImageUrl" name="image_url" placeholder="https://...">
+              </div>
+              <div class="field-span-1">
+                <label>Thumbnail File</label>
+                <input id="productImage" name="image" type="file" accept="image/*">
+              </div>
+              <div class="field-span-1">
+                <label>Status</label>
+                <select id="productStatus" name="status">
+                  <option value="active">Active</option>
+                  <option value="draft">Draft</option>
+                </select>
+              </div>
+
+              <div class="field-span-3">
+                <label>Thumbnail Preview</label>
+                <div id="productImagePreview" class="image-preview-box">
+                  <div class="preview-placeholder">Thumbnail preview will appear here</div>
+                </div>
+              </div>
+
+              <div class="admin-form-actions field-span-3">
+                <button id="productSubmitBtn" class="btn" type="submit">Add Item</button>
+                <button id="productCancelBtn" class="btn-ghost hidden" type="button">Cancel Edit</button>
+                <button class="btn-ghost" type="reset">Reset Form</button>
+              </div>
+              <div class="notice field-span-3" id="productMsg">Create a new product or edit an existing one.</div>
+            </form>
+          </div>
+
+          <div id="catalog" class="premium-panel admin-side-panel fade-in">
+            <div class="panel-topline">
+              <div>
+                <div class="badge">LIVE CATALOG</div>
+                <h2>Published items</h2>
+                <p class="small">Review products and launch edit actions directly from the control panel.</p>
+              </div>
+            </div>
+            <div id="productsTable" class="table-card-wrap"></div>
+          </div>
+        </section>
+
+        <section id="users" class="premium-panel admin-table-panel fade-in">
+          <div class="panel-topline">
+            <div>
+              <div class="badge">USERS</div>
+              <h2>User management</h2>
+              <p class="small">Review registered users, assign access, and manage account status.</p>
+            </div>
+            <div class="admin-filter-wrap">
+              <input id="userSearch" placeholder="Search users...">
+            </div>
+          </div>
+          <div id="usersGrid" class="users-grid-wrap"></div>
+        </section>
+
+        <section id="payments" class="premium-panel admin-table-panel fade-in">
+          <div class="panel-topline">
+            <div>
+              <div class="badge">PAYMENTS</div>
+              <h2>Payments and purchases</h2>
+              <p class="small">Monitor payment requests and approval activity through an upgraded transaction view.</p>
+            </div>
+            <div class="admin-filter-wrap">
+              <select id="paymentFilter">
+                <option value="all">All Payments</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div id="paymentsTable" class="table-card-wrap"></div>
+        </section>
+
+        <section id="serials" class="premium-panel admin-table-panel fade-in">
+          <div class="panel-topline">
+            <div>
+              <div class="badge">SERIAL REQUESTS</div>
+              <h2>Serial registration management</h2>
+              <p class="small">Review serial requests, set pricing, verify payments, and manage software delivery.</p>
+            </div>
+          </div>
+          <div id="serialRequestsTable" class="table-card-wrap"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">© 2026 <span data-brand>Itstime4Tech</span> · premium compatible admin panel</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

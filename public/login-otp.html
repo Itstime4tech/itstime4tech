@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verify Login OTP - Itstime4Tech</title><link rel="stylesheet" href="/style.css"></head><body data-page="login-otp">
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="/index.html"><img data-logo src="/assets/itstime4techlogo.png" alt="Itstime4Tech logo"><span>its<span class="gradient">time4tech</span></span></a>
+    <nav class="nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/courses.html">Courses</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/login.html" data-auth="logged-out">Login</a>
+      <a href="/dashboard.html" data-auth="logged-in" class="hidden">Dashboard</a>
+      <a href="/admin.html" data-auth="admin" class="hidden">Admin</a>
+      <button type="button" data-logout data-auth="logged-in" class="hidden">Logout</button>
+    </nav>
+  </div>
+</header>
+<main class="container section">
+  <div class="two-col auth-layout-v3">
+    <div class="hero-card auth-hero-card auth-hero-v3">
+      <div>
+        <div class="badge">LOGIN VERIFICATION</div>
+        <h1>Enter your <span class="gradient">email OTP</span> to continue.</h1>
+        <p>Your login OTP has been sent to your registered email address. Enter it below to complete secure login.</p>
+      </div>
+      <div class="auth-side-stack">
+        <div class="auth-brand-panel">
+          <div class="panel-glow"></div>
+          <img class="hero-logo" data-logo src="/assets/itstime4techlogo.png" alt="logo">
+          <strong>Secure Verification Step</strong>
+          <span>Email OTP · Protected Access</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-box">
+      <form id="loginOtpPageForm">
+        <h2>Verify Login OTP</h2>
+        <div class="notice" id="loginOtpPageInfo">Enter the OTP sent to your email.</div>
+        <label>Login OTP</label><input id="loginOtpPageInput" inputmode="numeric" maxlength="6" placeholder="Enter login OTP" required>
+        <div class="mt row">
+          <button class="btn" type="submit">Verify & Login</button>
+          <button class="btn-ghost" type="button" id="resendLoginOtpPage">Resend OTP</button>
+          <a class="btn-ghost" href="/login.html">Back</a>
+        </div>
+      </form>
+      <div class="notice" id="loginOtpPageMsg">Complete this verification step to access your dashboard.</div>
+    </div>
+  </div>
+</main>
+<script src="/app.js"></script></body></html>

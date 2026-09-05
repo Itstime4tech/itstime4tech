@@ -10,11 +10,6 @@ npm start
 
 Open:
 - Main site: `http://localhost:3000`
-- Admin: `http://localhost:3000/admin.html`
-
-## Admin login
-- username: `admin`
-- password: `Sunita#2007`
 
 ## Real OTP delivery
 This build supports **real email OTP** through SMTP.
